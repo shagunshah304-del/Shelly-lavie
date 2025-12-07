@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Shelly Lave — LaVie (Demo)</title>
+<style>
+  :root{
+    --accent-pink:#F8C6D7;
+    --accent-beige:#F7EDE2;
+    --card:#ffffff;
+    --text:#3B2E2E;
+    --muted:#8B6F6F;
+    --accent-dark:#d0829a;
+  }
+  html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;}
+  body{background:var(--accent-beige);color:var(--text);-webkit-font-smoothing:antialiased;}
+  .container{max-width:920px;margin:0 auto;padding:16px;}
+  /* mobile-first */
+  header{position:sticky;top:0;background:rgba(255,255,255,0.85);backdrop-filter:blur(6px);border-bottom:1px solid rgba(0,0,0,0.04);display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:0 0 12px 12px;z-index:40}
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;background:linear-gradient(135deg,var(--accent-pink),#fdeee8);color:var(--accent-dark)}
+  nav{display:flex;gap:10px;align-items:center}
+  a.btn{background:var(--accent-dark);color:#fff;padding:8px 12px;border-radius:10px;text-decoration:none;font-size:14px}
+  /* hero */
+  .hero{background:var(--card);padding:14px;border-radius:14px;box-shadow:0 6px 18px rgba(50,30,30,0.06);display:flex;gap:12px;align-items:flex-start}
+  .hero .thumb{width:92px;height:92px;border-radius:12px;flex-shrink:0;background:linear-gradient(180deg,#fde8ee,#f6dfe6)}
+  .hero h1{margin:0;font-size:20px;color:var(--accent-dark)}
+  .muted{color:var(--muted);font-size:13px}
+  /* cards grid */
+  .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+  .card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 4px 12px rgba(40,20,20,0.04)}
+  /* product */
+  .product-img{width:100%;height:220px;border-radius:12px;object-fit:cover;background:#fdeff2}
+  .product-row{display:flex;gap:12px;align-items:center}
+  .price{color:var(--accent-dark);font-weight:700}
+  .small{font-size:13px}
+  /* slider dots */
+  .dots{display:flex;gap:6px;position:absolute;left:12px;bottom:12px}
+  .dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.6);border:1px solid rgba(0,0,0,0.05)}
+  .dot.active{background:var(--accent-dark)}
+  /* simple responsive */
+  @media(min-width:720px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .hero h1{font-size:24px}
+  }
+  /* subtle animations */
+  .fadein{animation:fadein .6s ease both}
+  @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  /* footer */
+  footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+  /* demo payment form */
+  .input{display:block;width:100%;padding:10px;border-radius:10px;border:1px solid #eee;margin-top:8px}
+  .row{display:flex;gap:8px}
+  .row .col{flex:1}
+  /* about */
+  .about-img{width:100%;height:160px;border-radius:10px;object-fit:cover;background:linear-gradient(180deg,#fde8ee,#fff)}
+</style>
+</head>
+<body>
+<header class="container">
+  <div class="brand">
+    <div class="logo">SL</div>
+    <div>
+      <div style="font-weight:700;color:var(--accent-dark)">Shelly Lave</div>
+      <div class="muted small">LaVie • Soft Aesthetic</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#shop" class="small">Dresses</a>
+    <a href="#access" class="small">Accessories</a>
+    <a href="#vlog" class="small">Vlogs</a>
+    <a href="#about" class="small">About</a>
+    <a href="#signup" class="btn">Sign Up</a>
+  </nav>
+</header>
+
+<main class="container" style="padding-top:18px;">
+  <section class="hero fadein">
+    <div class="thumb" aria-hidden="true"></div>
+    <div>
+      <h1>Shelly Lave — LaVie</h1>
+      <p class="muted small">A minimally girly vblog & boutique. Pastel dresses, cozy textures, mugs and tiny vlogs.</p>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <a class="btn" href="#shop">Explore Dresses</a>
+        <a style="padding:8px 12px;border-radius:10px;border:1px solid #eee;text-decoration:none;color:var(--accent-dark)" href="#vlog">Watch Vlogs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- image carousel -->
+  <section style="position:relative;margin-top:12px;">
+    <div id="carousel" class="card" style="padding:0;overflow:hidden;position:relative;">
+      <img id="carouselImg" class="product-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='100%' height='100%' fill='%23fde8ee'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23d0829a' font-size='28'>Cozy Mug / Texture Image (placeholder)</text></svg>" alt="">
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <!-- shop -->
+  <section id="shop" class="grid">
+    <div class="card fadein">
+      <img class="product-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='100%' height='100%' fill='%23fff5f7'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23d0829a' font-size='20'>Pastel Pink Flow Dress (image)</text></svg>" alt="">
+      <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-weight:700">Pastel Pink Flow Dress</div>
+          <div class="small muted">Soft, breathable fabric — flowy silhouette</div>
+        </div>
+        <div style="text-align:right">
+          <div class="price">₹1,499</div>
+          <a href="#payment" class="small" style="color:var(--accent-dark);text-decoration:underline">Buy</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card fadein">
+      <img class="product-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='100%' height='100%' fill='%23fffaf0'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23d0829a' font-size='20'>Cream Beige Midi (image)</text></svg>" alt="">
+      <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-weight:700">Cream Beige Midi</div>
+          <div class="small muted">Minimal, flattering cut — midi length</div>
+        </div>
+        <div style="text-align:right">
+          <div class="price">₹1,599</div>
+          <a href="#payment" class="small" style="color:var(--accent-dark);text-decoration:underline">Buy</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- accessories -->
+    <div id="access" class="card fadein">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img class="about-img" style="width:84px;height:84px;border-radius:12px" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><rect width='100%' height='100%' fill='%23fff0f4'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23d0829a' font-size='14'>Pearl Heart Necklace</text></svg>" alt="">
+        <div>
+          <div style="font-weight:700">Pearl Heart Necklace</div>
+          <div class="muted small">₹699 • Soft & feminine</div>
+        </div>
+        <div style="margin-left:auto"><a href="#payment" class="btn small">Buy</a></div>
+      </div>
+    </div>
+
+    <div class="card fadein">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img class="about-img" style="width:84px;height:84px;border-radius:12px" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><rect width='100%' height='100%' fill='%23fff7f3'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23d0829a' font-size='14'>Bow Earrings</text></svg>" alt="">
+        <div>
+          <div style="font-weight:700">Bow Earrings</div>
+          <div class="muted small">₹399 • Cute everyday wear</div>
+        </div>
+        <div style="margin-left:auto"><a href="#payment" class="btn small">Buy</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- vlogs -->
+  <section id="vlog" class="card fadein" style="margin-top:12px">
+    <h3 style="margin:0 0 8px 0">Aesthetic Vlogs</h3>
+    <div class="small muted">Short vlogs for study sessions and cozy daily life.</div>
+    <div style="margin-top:10px;display:grid;gap:8px">
+      <div class="card small">\"A Day in My Cozy Girly Life\" • 6 min</div>
+      <div class="card small">\"Soft Aesthetic Study Vlog\" • 20 min</div>
+    </div>
+  </section>
+
+  <!-- about -->
+  <section id="about" class="card fadein" style="margin-top:12px">
+    <h3>About Shelly</h3>
+    <div class="muted small">Creator of Shelly Lave. A soft-aesthetic lover who creates vlog content and curates small-batch dresses & accessories.</div>
+    <img class="about-img" alt="about" style="margin-top:10px" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='100%' height='100%' fill='%23fde8ee'/></svg>">
+  </section>
+
+  <!-- signup / payment demo -->
+  <section id="signup" class="card fadein" style="margin-top:12px">
+    <h3>Sign up & Payment (Demo)</h3>
+    <input class="input" placeholder="Email" id="email">
+    <input class="input" placeholder="Full name" id="name">
+    <div class="row" style="margin-top:8px">
+      <div class="col"><input class="input" placeholder="Card number (demo)" id="card"></div>
+      <div style="width:110px"><input class="input" placeholder="MM/YY" id="exp"></div>
+    </div>
+    <button id="payBtn" class="btn" style="margin-top:10px">Pay (Demo)</button>
+    <div id="payResp" class="muted small" style="margin-top:8px"></div>
+  </section>
+
+  <footer>
+    © Shelly Lave — LaVie • Demo static HTML — replace placeholders with real images and payment integration.
+  </footer>
+
+</main>
+
+<script>
+  // Carousel images array (replace with real assets)
+  const images = [
+    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'><rect width='100%' height='100%' fill='%23fde8ee'/><text x='50%' y='45%' dominant-baseline='middle' text-anchor='middle' fill='%23d0829a' font-size='32'>Cozy Mug — Image 1</text></svg>",
+    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'><rect width='100%' height='100%' fill='%23fff5f7'/><text x='50%' y='45%' dominant-baseline='middle' text-anchor='middle' fill='%23d0829a' font-size='32'>Texture Image — 2</text></svg>",
+    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'><rect width='100%' height='100%' fill='%23fffaf0'/><text x='50%' y='45%' dominant-baseline='middle' text-anchor='middle' fill='%23d0829a' font-size='32'>Mug — Image 3</text></svg>"
+  ];
+  let ci = 0;
+  const imgEl = document.getElementById('carouselImg');
+  const dotsEl = document.getElementById('dots');
+
+  function renderDots(){
+    dotsEl.innerHTML = '';
+    images.forEach((_,i)=>{
+      const b = document.createElement('button');
+      b.className = 'dot' + (i===ci ? ' active' : '');
+      b.onclick = ()=> { ci=i; updateCarousel(); };
+      dotsEl.appendChild(b);
+    });
+  }
+  function updateCarousel(){
+    imgEl.src = images[ci];
+    renderDots();
+  }
+  renderDots();
+  setInterval(()=>{ ci = (ci+1) % images.length; updateCarousel(); }, 3500);
+
+  // Demo payment handler
+  document.getElementById('payBtn').addEventListener('click', ()=> {
+    const email = document.getElementById('email').value.trim();
+    if(!email){ document.getElementById('payResp').textContent = 'Please enter email to continue.'; return; }
+    document.getElementById('payResp').textContent = 'Payment demo successful — (no real charge). Integrate Stripe/PayU/Paytm for production.';
+  });
+
+  // Minimal script to ensure anchor links scroll nicely on mobile
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+</script>
+</body>
+</html>
